@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CommentSpace | Multilingual Community</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C</span><span>CommentSpace</span></div>
+    <div class="topbar-note">A welcoming space for every language</div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <span class="eyebrow">COMMUNITY DISCUSSION</span>
+      <h1>Share ideas.<br><span>Understand everyone.</span></h1>
+      <p>Join the conversation in your language. Translate comments, protect your privacy, and help keep the community respectful.</p>
+      <div class="privacy-note"><span aria-hidden="true">🔒</span> Your location is hidden unless you choose to share it.</div>
+    </section>
+
+    <section class="panel composer-panel" aria-labelledby="composer-title">
+      <h2 id="composer-title">Add your comment</h2>
+      <form id="commentForm">
+        <div class="field-row">
+          <label class="field">Username
+            <input id="username" maxlength="30" placeholder="e.g. Kavya" required>
+          </label>
+          <label class="field">Comment language
+            <select id="sourceLanguage">
+              <option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option>
+              <option value="ta">Tamil</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+              <option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option>
+              <option value="pt">Portuguese</option><option value="ja">Japanese</option><option value="zh">Chinese</option>
+              <option value="ar">Arabic</option><option value="ru">Russian</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Your comment
+          <textarea id="commentText" rows="4" maxlength="500" placeholder="Write something kind or useful..." required></textarea>
+        </label>
+        <div class="composer-bottom">
+          <div class="location-control">
+            <label class="toggle-label"><input id="shareLocation" type="checkbox"> Share location (optional)</label>
+            <input id="locationText" class="location-input" maxlength="60" placeholder="Optional location (no exact address)" hidden>
+          </div>
+          <span id="charCount" class="muted">0/500</span>
+        </div>
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        <button class="primary-btn" type="submit">Post comment <span>↗</span></button>
+      </form>
+    </section>
+
+    <section class="comments-section">
+      <div class="section-heading">
+        <div><h2>Community comments</h2><p id="commentCount" class="muted">0 comments</p></div>
+        <label class="field compact">Translate into
+          <select id="targetLanguage">
+            <option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option>
+            <option value="ta">Tamil</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+            <option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option>
+            <option value="pt">Portuguese</option><option value="ja">Japanese</option><option value="zh">Chinese</option>
+            <option value="ar">Arabic</option><option value="ru">Russian</option>
+          </select>
+        </label>
+      </div>
+      <div id="commentsList" class="comments-list"></div>
+      <div id="emptyState" class="empty-state">No comments yet. Start the conversation! 💬</div>
+    </section>
+
+    <section class="panel moderation-panel">
+      <div class="section-heading">
+        <div><h2>Moderation review</h2><p class="muted">Reports are flagged for human review—not automatically deleted.</p></div>
+        <span id="reportCount" class="report-badge">0 flagged</span>
+      </div>
+      <div id="reportsList"></div>
+      <div id="noReports" class="empty-state small">No reports to review.</div>
+    </section>
+  </main>
+
+  <footer>CommentSpace demo · Respect privacy · Be kind</footer>
+  <script src="script.js"></script>
+</body>
+</html>
